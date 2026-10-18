@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Draft</title>
+<style>
+:root{--blue:#1e90ff;--red:#ff2d55;--bg:#03050c;--panel:#0a0e1a;--tx:#dfe6f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#03050c;--panel:#0a0e1a}}
+:root[data-theme="dark"]{--bg:#03050c;--panel:#0a0e1a}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,Segoe UI,Arial,sans-serif;min-height:100%}
+html.sc,html.sc body{height:100%;overflow:hidden}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;
+background:linear-gradient(135deg,rgba(30,144,255,.38),transparent 30%),linear-gradient(225deg,rgba(255,45,85,.38),transparent 30%),linear-gradient(45deg,rgba(30,144,255,.3),transparent 28%),linear-gradient(315deg,rgba(255,45,85,.3),transparent 28%),var(--bg)}
+.abs{position:absolute}
+.bar{top:150px;height:90px;width:1790px;left:65px;border-top:3px solid;border-image:linear-gradient(90deg,var(--blue),var(--blue) 40%,var(--red) 60%,var(--red)) 1;background:linear-gradient(90deg,rgba(30,144,255,.12),transparent 40%,transparent 60%,rgba(255,45,85,.12))}
+.title{left:50%;top:140px;transform:translateX(-50%);width:560px;height:84px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,var(--blue),var(--red)) border-box;border:3px solid transparent;border-top:0;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+.main{left:60px;top:265px;width:1800px;height:490px;border:3px solid;border-image:linear-gradient(90deg,var(--blue),var(--blue) 45%,var(--red) 55%,var(--red)) 1;background:rgba(14,20,36,.7);box-sizing:border-box}
+.pbox{top:480px;height:275px;width:650px;border:3px solid var(--c);background:rgba(10,14,26,.6);box-sizing:border-box;--c:var(--blue)}
+.pbox.r{--c:var(--red)}
+.slot{--c:var(--blue);position:absolute;background:var(--c);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);filter:drop-shadow(0 0 8px var(--c))}
+.slot.r{--c:var(--red)}
+.slot .in{position:absolute;inset:3px;background-color:var(--panel);clip-path:inherit;background-size:cover;background-position:center top}
+.pick{width:140px;height:180px;top:500px}
+.ban{width:110px;height:110px;top:300px}
+.ban .in{background-position:center 20%}
+.ban.f .in{filter:grayscale(.85) brightness(.7)}
+.ban.f .in::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--red) calc(50% - 2px),var(--red) calc(50% + 2px),transparent calc(50% + 2px))}
+.slot.act{animation:p 1s ease-in-out infinite alternate}
+@keyframes p{from{filter:drop-shadow(0 0 6px var(--c))}to{filter:drop-shadow(0 0 28px var(--c)) brightness(1.5)}}
+.nick{position:absolute;top:690px;height:40px;line-height:36px;box-sizing:border-box;border:2px solid var(--blue);background:var(--panel);color:#fff;text-align:center;font-size:20px;overflow:hidden;white-space:nowrap;box-shadow:0 0 8px var(--blue)}
+.nick.r{border-color:var(--red);box-shadow:0 0 8px var(--red)}
+.nick.ban-nick{top:414px;height:32px;line-height:28px;font-size:16px}
+.team-label{--c:var(--blue);position:absolute;top:160px;left:65px;width:550px;height:62px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 16px;border:2px solid var(--c);border-radius:8px;background:rgba(10,14,26,.84);font-size:32px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 12px var(--c);color:var(--c);white-space:nowrap;overflow:hidden}
+.team-label.r{--c:var(--red);left:auto;right:65px}
+.stage-clock{position:absolute;top:165px;left:50%;transform:translateX(-50%);width:300px;text-align:center;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.previous-draft{position:absolute;left:700px;top:472px;width:520px;height:280px;box-sizing:border-box;padding:5px 12px;text-align:center}
+.previous-draft h2{margin:0 0 6px;font-size:20px;letter-spacing:.08em;color:var(--tx)}
+.previous-team{display:flex;align-items:center;justify-content:center;gap:8px;height:112px}
+.previous-team+.previous-team{margin-top:8px}
+.previous-team-label{position:absolute;left:-9999px}
+.previous-cell{position:relative;width:88px;height:108px;flex:none;box-sizing:border-box;border:2px dashed var(--c);border-radius:6px;background:var(--panel) center/cover;overflow:hidden;cursor:pointer}
+.previous-cell.r{--c:var(--red)}
+.previous-cell.b{--c:var(--blue)}
+.previous-cell.filled{border-style:solid}
+.previous-cell.selected{outline:3px solid #fff;outline-offset:2px}
+.previous-cell .cell-number{position:absolute;left:4px;top:3px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.7);font-size:12px;color:#fff}
+.previous-cell .cell-clear{position:absolute;right:2px;top:2px;padding:0 5px;background:rgba(0,0,0,.8);font-size:13px}
+.previous-hint{font-size:11px;opacity:.7;margin-top:2px}
+
+#panel{padding:10px;max-width:1100px;margin:auto}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+button{background:#1a2238;color:var(--tx);border:1px solid #33405f;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:14px}
+button:hover{background:#243050}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{border:2px solid var(--c);border-radius:8px;padding:6px;--c:var(--blue)}
+.team.r{--c:var(--red)}
+.team-head{display:flex;align-items:center;gap:8px;padding:2px 3px 6px}
+.team-head input{flex:1;min-width:0;background:#0a0e1a;color:var(--tx);border:1px solid #33405f;border-radius:4px;padding:5px;font-size:14px}
+.row{display:flex;align-items:center;gap:6px;padding:3px;border-radius:6px;border:1px solid transparent;cursor:pointer}
+.row.act{border-color:#fff;background:rgba(255,255,255,.08)}
+.row .l{width:46px;font-size:12px;opacity:.8}
+.th{width:34px;height:44px;border-radius:4px;background:#0a0e1a center top/cover;border:1px solid var(--c);flex:none}
+.row input{flex:1;min-width:0;background:#0a0e1a;color:var(--tx);border:1px solid #33405f;border-radius:4px;padding:5px;font-size:14px}
+.row button{padding:3px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:12px}
+.hero{aspect-ratio:3/4;background:#0a0e1a center/cover;border-radius:6px;border:2px solid #33405f;cursor:pointer}
+.hero:hover{border-color:#fff}
+.hero.used{opacity:.25;pointer-events:none;filter:grayscale(1)}
+.hero.locked:not(.used){opacity:.45;pointer-events:none}
+.grid.history-mode .hero.used{opacity:.5;pointer-events:auto;filter:grayscale(.4)}
+.hint{font-size:12px;opacity:.6;margin-top:8px}
+@media (max-width:560px){.teams{grid-template-columns:1fr}}
+#pv{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;margin-bottom:10px;border:1px solid #33405f}#pv #stage{left:0;top:0;transform-origin:0 0}
+.home{max-width:460px;margin:12vh auto;padding:20px;text-align:center}
+.home h1{margin:0 0 20px}.home input{padding:9px;border-radius:6px;border:1px solid #33405f;background:#0a0e1a;color:var(--tx);font-size:16px;text-transform:uppercase;width:130px;text-align:center}
+.server-link{display:inline-block;margin:-8px 0 14px;color:var(--blue)}
+.home button{margin:6px;padding:10px 18px;font-size:16px}
+#err{color:var(--red);min-height:1.4em}
+.lk{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:13px}.lk b{width:110px;flex:none}.lk input{flex:1;min-width:0;background:#0a0e1a;color:var(--tx);border:1px solid #33405f;border-radius:4px;padding:5px;font-size:12px}
+.turn{font-weight:700;padding:6px 10px;border-radius:6px;background:#1a2238}
+.turn.me{background:#1b5e20}
+.clock{font-weight:800;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:6px;background:#1a2238}
+.clock.low{color:#ffd166}.clock.expired{color:#ff6b6b;background:#3a151c}
+.timer-note{font-size:13px;color:#ff8a8a;font-weight:700}
+</style></head>
+<body>
+<div id="home" class="home" hidden><h1>Draft Lobby</h1><a id="server-link" class="server-link" href="/">Адрес сервера</a><br><button id="mk">Создать лобби</button><div style="margin:14px 0;opacity:.6">или смотреть по коду</div><input id="cd" maxlength="5" placeholder="КОД"><button id="go">Смотреть</button><div id="err"></div></div>
+<div id="scene" hidden><div id="stage"><div class="abs bar"></div><div class="abs title"></div><div id="stage-clock" class="stage-clock"></div><div class="abs main"></div><div class="abs pbox" style="left:60px"></div><div class="abs pbox r" style="right:60px"></div><div class="team-label"></div><div class="team-label r"></div><div id="previous-draft" class="previous-draft"><h2>ПРОШЛЫЙ ДРАФТ</h2><div id="previous-blue" class="previous-team"></div><div id="previous-red" class="previous-team"></div><div id="previous-hint" class="previous-hint"></div></div><div id="slots"></div></div></div>
+<div id="panel" hidden>
+ <div class="top"><b id="lc"></b><span class="turn" id="turn"></span><span class="clock" id="clock"></span><span id="clock-note" class="timer-note"></span><button id="start-draft">▶ Начать драфт</button><span id="adm" class="top" style="margin:0"><button id="undo">↩ Отмена</button><button id="reset-timer">⏱ +1 мин</button><button id="reset">Сбросить</button></span></div>
+ <div id="pv"></div><div id="links"></div>
+ <div class="teams"><div class="team" id="tb"></div><div class="team r" id="tr"></div></div>
+ <div class="grid" id="grid"></div>
+</div>
+<script>
+const NAMES=["Дариус", "Пакито", "Госсен", "Фрейя", "Броуди", "Гвиневра", "Лукас", "Аврора", "Карина", "Валир", "Чу", "Ванван", "Нана", "Линг", "Лейла", "Вэйл", "Зилонг", "Фанни", "Ангела", "Москов", "Дигги", "Харли", "Пополь и Купа", "Чонг", "Ло Йи", "Вексана", "Руби", "Минотавр", "Кагура", "Джонсон", "Люнокс", "Лилия", "Эймон", "Калеа", "Циклоп", "Мия", "Алукард", "Франко", "Ланселот", "Алиса"];
+const H=NAMES.map((n,i)=>[n,'h/'+String(i).padStart(2,'0')+'.jpg']);
+const ORDER=['bb1','rb1','bb2','rb2','bp1','rp1','rp2','bp2','rb3','bb3','rb4','bb4','rp3','bp3','bp4','rp4'];
+const POS={bb1:70,bb2:192,bb3:314,bb4:436,bp1:70,bp2:222,bp3:374,bp4:526,rp1:1250,rp2:1402,rp3:1554,rp4:1706,rb1:1706,rb2:1584,rb3:1462,rb4:1340};
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search),code=(q.get('l')||'').toUpperCase(),key=q.get('k')||'';
+const img=i=>i==null?'none':'url('+H[i][1]+')';
+let ws,S=null,role='view',tok=null,mode=null,els={},rows={},hs=[],teamInputs={},historyTarget=null;
+const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
+const show=id=>['home','scene','panel'].forEach(x=>$(x).hidden=x!==id);
+function conn(){
+ ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host);
+ ws.onopen=()=>{if(code)send({t:'join',l:code,k:key})};
+ ws.onmessage=e=>{const m=JSON.parse(e.data);
+  if(m.t=='created')location.href='?l='+m.code+'&k='+m.tok.admin;
+  else if(m.t=='error'){show('home');$('err').textContent=m.m}
+  else if(m.t=='state'){role=m.role||role;if(m.tok)tok=m.tok;S=m.S;ui()}
+  else if(m.t=='host'){const i=$('host-link');if(i)i.value=location.origin+'/?l='+code+'&k='+m.k}};
+ ws.onclose=()=>setTimeout(conn,1500);
+}
+function ui(){
+ const m=(role=='view'||q.has('scene'))?'scene':'panel';
+ if(mode!=m){mode=m;m=='scene'?buildScene():buildPanel()}
+ m=='scene'?renderScene():renderPanel();
+}
+function mkStage(){
+ els={};$('slots').replaceChildren();
+ ORDER.forEach(k=>{
+  const r=k[0]=='r',b=k[1]=='b';
+  const d=document.createElement('div');d.className='slot '+(b?'ban':'pick')+(r?' r':'');d.style.left=POS[k]+'px';d.innerHTML='<div class="in"></div>';
+  const p=document.createElement('div');p.className='nick'+(r?' r':'')+(b?' ban-nick':'');p.style.left=POS[k]+'px';p.style.width=(b?110:140)+'px';
+  $('slots').append(d,p);els[k]=[d,p];
+ });
+}
+function buildScene(){
+ document.documentElement.classList.add('sc');$('scene').append($('stage'));show('scene');mkStage();
+ const fit=()=>{$('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'};
+ addEventListener('resize',fit);fit();
+}
+function renderScene(){
+ ORDER.forEach(k=>{const[d,p]=els[k];d.firstChild.style.backgroundImage=img(S.s[k]);d.classList.toggle('f',S.s[k]!=null);d.classList.toggle('act',S.a===k);p.textContent=S.n[k]||''});
+ const labels=document.querySelectorAll('.team-label');
+ [[labels[0],S.team?.b||'Синие'],[labels[1],S.team?.r||'Красные']].forEach(([label,name])=>{
+  label.textContent=name;
+  let size=32;label.style.fontSize=size+'px';
+  while(size>20&&label.scrollWidth>label.clientWidth){size--;label.style.fontSize=size+'px'}
+ });
+ renderPreviousDraft();
+ updateClock();
+}
+function renderPreviousDraft(){
+ const admin=role==='admin';
+ for(const [side,id] of [['b','previous-blue'],['r','previous-red']]){
+  const row=$(id);row.replaceChildren();row.setAttribute('aria-label',S.team?.[side]|| (side==='b'?'Синие':'Красные'));
+  for(let i=0;i<4;i++){
+   const hero=S.prev?.[side]?.[i]??null,cell=document.createElement('div');
+   cell.className='previous-cell '+side+(hero==null?'':' filled')+(historyTarget?.side===side&&historyTarget?.index===i?' selected':'');
+   cell.style.backgroundImage=img(hero);
+   cell.title=admin?'Выбрать ячейку прошлого драфта':'Ячейка прошлого драфта';
+   const number=document.createElement('span');number.className='cell-number';number.textContent=String(i+1);cell.append(number);
+   if(admin){
+    cell.onclick=()=>{historyTarget={side,index:i};renderPanel()};
+    if(hero!=null){
+     const clear=document.createElement('button');clear.className='cell-clear';clear.textContent='×';clear.title='Очистить ячейку';
+     clear.onclick=e=>{e.stopPropagation();send({t:'prev_clear',k:side,i});historyTarget=null};
+     cell.append(clear);
+    }
+   }
+   row.append(cell);
+  }
+ }
+ $('previous-hint').textContent=admin?'Админ: выбери ячейку, затем героя в общем списке':'Прошлый драфт';
+}
+function updateClock(){
+ const active=Boolean(S?.started&&S?.a),endsAt=Number(S?.clock?.endsAt)||0,remaining=active&&endsAt?Math.max(0,Math.ceil((endsAt-Date.now())/1000)):0;
+ const value=active&&endsAt?String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0'):'--:--';
+ const expired=active&&endsAt&&(remaining===0||S.clock?.expired);
+ const clock=$('clock'),note=$('clock-note'),stageClock=$('stage-clock');
+ if(clock){clock.textContent='⏱ '+value;clock.className='clock'+(expired?' expired':remaining<=10&&active?' low':'')}
+ if(note)note.textContent=expired?'Время вышло — ход остаётся активным':'';
+ if(stageClock){stageClock.textContent=value+(expired?' · ВРЕМЯ ВЫШЛО':'');stageClock.style.color=expired?'#ff6b6b':remaining<=10&&active?'#ffd166':'var(--tx)'}
+}
+function buildPanel(){
+ show('panel');$('lc').textContent='Лобби '+code;
+ $('pv').append($('stage'));mkStage();
+ const fp=()=>{$('stage').style.transform='scale('+$('pv').clientWidth/1920+')'};addEventListener('resize',fp);fp();
+ [['b','tb'],['r','tr']].forEach(([t,id])=>{
+  const head=document.createElement('div');head.className='team-head';
+  const label=document.createElement('b');label.textContent=t==='b'?'Синяя команда':'Красная команда';
+  const input=document.createElement('input');input.maxLength=32;input.placeholder='Название команды';input.setAttribute('aria-label','Название команды');
+  input.onchange=()=>send({t:'team',k:t,v:input.value});
+  head.append(label,input);$(id).append(head);teamInputs[t]=input;
+  ['b1','b2','b3','b4','p1','p2','p3','p4'].forEach(x=>{
+  const k=t+x,r=document.createElement('div');r.className='row';
+  r.innerHTML='<span class="l">'+(x[0]=='b'?'БАН ':'ПИК ')+x[1]+'</span><div class="th"></div><input placeholder="ник" maxlength="24" spellcheck="false"><button title="Очистить">×</button>';
+  r.onclick=()=>['admin','host'].includes(role)&&send({t:'active',k});
+  const i=r.querySelector('input');i.onclick=e=>e.stopPropagation();i.oninput=()=>send({t:'nick',k,v:i.value});
+  r.querySelector('button').onclick=e=>{e.stopPropagation();send({t:'clear',k})};
+  $(id).append(r);rows[k]=r;
+  });
+ });
+ hs=H.map((h,i)=>{const d=document.createElement('div');d.className='hero';d.style.backgroundImage=img(i);d.title=h[0];d.onclick=()=>{if(historyTarget&&role==='admin'){send({t:'prev_pick',k:historyTarget.side,i:historyTarget.index,hero:i});historyTarget=null;renderPanel()}else send({t:'pick',hero:i});};$('grid').append(d);return d});
+ $('start-draft').onclick=()=>send({t:'begin'});$('undo').onclick=()=>send({t:'undo'});$('reset-timer').onclick=()=>send({t:'add_time'});$('reset').onclick=()=>confirm('Сбросить драфт?')&&send({t:'reset'});
+}
+function renderPanel(){
+ renderScene();
+ const adm=role=='admin',conductor=adm||role=='host',used=Object.values(S.s),can=S.a&&(conductor||role==S.a[0]),historyEditing=adm&&Boolean(historyTarget);
+ $('adm').hidden=!conductor;
+ $('turn').className='turn'+(can?' me':'');
+ const teamName=S.a?(S.team?.[S.a[0]]||(S.a[0]=='b'?'Синие':'Красные')):'';
+ $('turn').textContent=!S.a?'Драфт завершён':!S.started?'Ожидаем старт · '+teamName+' — первый ход':teamName+' · '+(S.a[1]=='b'?'БАН':'ПИК')+(can?' — ваш ход':'');
+ for(const k in rows){const r=rows[k],i=r.querySelector('input');
+  r.classList.toggle('act',S.a===k);r.querySelector('.th').style.backgroundImage=img(S.s[k]);
+  i.disabled=!(adm||k[0]==role);r.querySelector('button').hidden=!conductor;
+  if(document.activeElement!==i)i.value=S.n[k]||''}
+ for(const t of ['b','r']){teamInputs[t].disabled=!adm;if(document.activeElement!==teamInputs[t])teamInputs[t].value=S.team?.[t]||(t==='b'?'Синие':'Красные')}
+ $('grid').classList.toggle('history-mode',historyEditing);
+ hs.forEach((d,i)=>{d.classList.toggle('used',used.includes(i));d.classList.toggle('locked',!historyEditing&&(!S.started||!can))});
+ $('start-draft').hidden=Boolean(S.started)||!(conductor||role===S.a?.[0]);
+ $('reset-timer').hidden=!conductor||!S.started;
+ if(adm&&tok&&!$('links').firstChild){
+  const o=location.origin+'/?l='+code;
+  $('links').innerHTML=[['Капитан синих',o+'&k='+tok.b],['Капитан красных',o+'&k='+tok.r],['Ведущий',o+'&k='+tok.host],['Зрители / OBS',o],['Админ (секрет!)',o+'&k='+tok.admin]].map(([a,u])=>'<div class="lk"><b>'+a+'</b><input readonly value="'+u+'"'+(a==='Ведущий'?' id="host-link"':'')+' onclick="this.select()"></div>').join('')+'<button id="rehost">Назначить другого ведущего</button><div class="hint">Отправьте ссылку капитана игроку — он сможет выбирать героев, когда ходит его команда. Ссылку «Ведущий» отправьте человеку, который управляет всем драфтом. При смене ведущего прежняя ссылка отключится.</div>';
+  $('rehost').onclick=()=>confirm('Создать новую ссылку ведущего? Текущий ведущий потеряет управление.')&&send({t:'rehost'});
+ }
+ $('rehost')?.toggleAttribute('hidden',!adm);
+}
+if(!code){show('home');$('server-link').href=location.origin;$('server-link').textContent=location.origin;$('mk').onclick=()=>{if(!ws||ws.readyState!==1)$('err').textContent='Нет связи с сервером. Откройте сайт по адресу сервера (например http://localhost:3000), а не файлом.';else send({t:'create'})};$('go').onclick=()=>{const c=$('cd').value.trim();if(c)location.href='?l='+c}}
+conn();
+setInterval(updateClock,1000);
+</script></body></html>
