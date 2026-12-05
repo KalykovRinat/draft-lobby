@@ -2,7 +2,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),crypto=require(
 const {WebSocketServer}=require('ws');
 const PUB=path.join(__dirname,'public');
 const MIME={'.html':'text/html;charset=utf-8','.jpg':'image/jpeg','.json':'application/json'};
-const N=40;
+const N=41;
 const TURN_MS=60*1000;
 // b = команда 1, r = команда 2; b/p = бан/пик
 const ORDER=['bb1','rb1','bb2','rb2','bp1','rp1','rp2','bp2','rb3','bb3','rb4','bb4','rp3','bp3','bp4','rp4'];
