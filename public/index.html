@@ -28,7 +28,7 @@ background:linear-gradient(135deg,rgba(30,144,255,.38),transparent 30%),linear-g
 @keyframes p{from{filter:drop-shadow(0 0 6px var(--c))}to{filter:drop-shadow(0 0 28px var(--c)) brightness(1.5)}}
 .nick{position:absolute;top:690px;height:40px;line-height:36px;box-sizing:border-box;border:2px solid var(--blue);background:var(--panel);color:#fff;text-align:center;font-size:20px;overflow:hidden;white-space:nowrap;box-shadow:0 0 8px var(--blue)}
 .nick.r{border-color:var(--red);box-shadow:0 0 8px var(--red)}
-.nick.ban-nick{top:414px;height:32px;line-height:28px;font-size:16px}
+.nick.ban-nick{top:414px;height:32px;line-height:28px;font-size:15px;text-overflow:ellipsis;padding:0 2px}
 .team-label{--c:var(--blue);position:absolute;top:160px;left:65px;width:550px;height:62px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 70px;border:2px solid var(--c);border-radius:8px;background:rgba(10,14,26,.84);font-size:32px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 12px var(--c);color:var(--c);white-space:nowrap;overflow:hidden}
 .team-label.r{--c:var(--red);left:auto;right:65px}
 .stage-clock{position:absolute;top:165px;left:50%;transform:translateX(-50%);width:300px;text-align:center;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -133,6 +133,10 @@ button:hover{background:#243050}
  .home{margin:3vh auto;padding:12px}
  #chat{right:0;left:0;bottom:0;width:auto;max-width:none;height:75vh;border-radius:12px 12px 0 0}
 }
+.bn{flex:1;min-width:0;padding:6px;font-size:14px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team-toggles{display:none;gap:8px;margin-bottom:8px}.team-toggles button{flex:1}
+#tg-b{border-color:var(--blue)}#tg-r{border-color:var(--red)}
+@media (max-width:700px){.team-toggles{display:flex}}
 </style></head>
 <body>
 <div id="home" class="home" hidden><h1>Draft Lobby</h1><a id="server-link" class="server-link" href="/">Адрес сервера</a>
@@ -146,6 +150,7 @@ button:hover{background:#243050}
  <div class="statusbar"><b id="lc"></b><span class="turn" id="turn"></span><span class="clock" id="clock"></span></div>
  <div class="top"><span id="clock-note" class="timer-note"></span><button id="start-draft">▶ Начать драфт</button><span id="adm" class="top" style="margin:0"><button id="undo">↩ Отмена</button><button id="reset-timer">⏱ +1 мин</button><button id="reset">Сбросить</button></span></div>
  <div id="pv"></div><div id="links"></div>
+<div class="team-toggles"><button id="tg-b">Скрыть синих</button><button id="tg-r">Скрыть красных</button></div>
  <div class="teams"><div class="team" id="tb"></div><div class="team r" id="tr"></div></div>
  <div class="tabs" id="tabs"></div>
  <div class="grid" id="grid"></div>
@@ -216,7 +221,7 @@ function buildScene(){
  addEventListener('resize',fit);fit();
 }
 function renderScene(){
- ORDER.forEach(k=>{const[d,p]=els[k];d.firstChild.style.backgroundImage=img(S.s[k]);d.classList.toggle('f',S.s[k]!=null);d.classList.toggle('act',S.a===k);p.textContent=S.n[k]||''});
+ ORDER.forEach(k=>{const[d,p]=els[k];d.firstChild.style.backgroundImage=img(S.s[k]);d.classList.toggle('f',S.s[k]!=null);d.classList.toggle('act',S.a===k);p.textContent=k[1]=='b'?(S.s[k]!=null?H[S.s[k]][0]:''):(S.n[k]||'')});
  const labels=document.querySelectorAll('.team-label');
  [[labels[0],'b'],[labels[1],'r']].forEach(([label,side])=>{
   const sp=document.createElement('span');sp.textContent=S.team?.[side]||(side==='b'?'Синие':'Красные');
@@ -289,7 +294,8 @@ function buildPanel(){
    const k=t+x,r=document.createElement('div');r.className='row';
    r.innerHTML='<span class="l">'+(x[0]=='b'?'БАН ':'ПИК ')+x[1]+'</span><div class="th"></div><button title="Очистить">×</button>';
    r.onclick=()=>['admin','host'].includes(role)&&send({t:'active',k});
-   const btn=r.querySelector('button');r.insertBefore(nickControl(t,k),btn);
+   const btn=r.querySelector('button');
+   if(x[0]=='b'){const bn=document.createElement('span');bn.className='bn';r.insertBefore(bn,btn)}else r.insertBefore(nickControl(t,k),btn);
    btn.onclick=e=>{e.stopPropagation();send({t:'clear',k})};
    $(id).append(r);rows[k]=r;
   });
@@ -303,6 +309,7 @@ function buildPanel(){
   const nm=document.createElement('span');nm.className='nm';nm.textContent=h[0];d.append(nm);
   d.onclick=()=>{if(historyTarget&&role==='admin'){send({t:'prev_pick',k:historyTarget.side,i:historyTarget.index,hero:i});historyTarget=null;renderPanel()}else send({t:'pick',hero:i})};
   $('grid').append(d);return d});
+ [['b','tb','синих'],['r','tr','красных']].forEach(([t,id,w])=>{const b=$('tg-'+t);b.onclick=()=>{const h=!$(id).hidden;$(id).hidden=h;b.textContent=(h?'Показать ':'Скрыть ')+w}});
  $('start-draft').onclick=()=>send({t:'begin'});$('undo').onclick=()=>send({t:'undo'});$('reset-timer').onclick=()=>send({t:'add_time'});$('reset').onclick=()=>confirm('Сбросить драфт?')&&send({t:'reset'});
  $('chat-fab').onclick=()=>{chatOpen=true;unread=0;$('chat').hidden=false;updFab();renderChat()};
  $('chat-close').onclick=()=>{chatOpen=false;$('chat').hidden=true;updFab()};
@@ -317,6 +324,7 @@ function renderPanel(){
  $('turn').textContent=!S.a?'Драфт завершён':!S.started?'Ожидаем старт · '+teamName+' — первый ход (FP)':teamName+' · '+(S.a[1]=='b'?'БАН':'ПИК')+(can?' — ваш ход':'');
  for(const k in rows){const r=rows[k],i=r.querySelector('.nk'),v=S.n[k]||'';
   r.classList.toggle('act',S.a===k);r.querySelector('.th').style.backgroundImage=img(S.s[k]);
+  if(!i){r.querySelector('.bn').textContent=S.s[k]!=null?H[S.s[k]][0]:'—';r.querySelector('button').hidden=!conductor;continue}
   i.disabled=!(adm||k[0]==role);r.querySelector('button').hidden=!conductor;
   if(i.tagName==='SELECT'&&v&&![...i.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=o.textContent=v;i.append(o)}
   if(document.activeElement!==i)i.value=v}
