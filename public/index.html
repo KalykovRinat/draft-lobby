@@ -29,7 +29,7 @@ background:linear-gradient(135deg,rgba(30,144,255,.38),transparent 30%),linear-g
 .nick{position:absolute;top:690px;height:40px;line-height:36px;box-sizing:border-box;border:2px solid var(--blue);background:var(--panel);color:#fff;text-align:center;font-size:20px;overflow:hidden;white-space:nowrap;box-shadow:0 0 8px var(--blue)}
 .nick.r{border-color:var(--red);box-shadow:0 0 8px var(--red)}
 .nick.ban-nick{top:414px;height:32px;line-height:28px;font-size:16px}
-.team-label{--c:var(--blue);position:absolute;top:160px;left:65px;width:550px;height:62px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 16px;border:2px solid var(--c);border-radius:8px;background:rgba(10,14,26,.84);font-size:32px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 12px var(--c);color:var(--c);white-space:nowrap;overflow:hidden}
+.team-label{--c:var(--blue);position:absolute;top:160px;left:65px;width:550px;height:62px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 70px;border:2px solid var(--c);border-radius:8px;background:rgba(10,14,26,.84);font-size:32px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 12px var(--c);color:var(--c);white-space:nowrap;overflow:hidden}
 .team-label.r{--c:var(--red);left:auto;right:65px}
 .stage-clock{position:absolute;top:165px;left:50%;transform:translateX(-50%);width:300px;text-align:center;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
 .previous-draft{position:absolute;left:700px;top:472px;width:520px;height:280px;box-sizing:border-box;padding:5px 12px;text-align:center}
@@ -81,25 +81,92 @@ button:hover{background:#243050}
 .clock{font-weight:800;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:6px;background:#1a2238}
 .clock.low{color:#ffd166}.clock.expired{color:#ff6b6b;background:#3a151c}
 .timer-note{font-size:13px;color:#ff8a8a;font-weight:700}
+
+[hidden]{display:none!important}
+.team-label .fp{position:absolute;left:10px;top:50%;transform:translateY(-50%);background:var(--c);color:#000;font-style:normal;font-size:22px;font-weight:900;padding:2px 10px;border-radius:5px;text-shadow:none;letter-spacing:.05em}
+.team-label.r .fp{left:auto;right:10px}
+.statusbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bg);padding:8px 0;margin-bottom:8px;border-bottom:1px solid #1a2238}
+.row select{flex:1;min-width:0;background:#0a0e1a;color:var(--tx);border:1px solid #33405f;border-radius:4px;padding:5px;font-size:14px}
+.row input:disabled,.row select:disabled{opacity:.7}
+.fpbtn{font-weight:900;letter-spacing:.04em}
+.fpbtn.on{background:var(--c);color:#000;border-color:var(--c)}
+.fpbtn:disabled{cursor:default;opacity:.55}.fpbtn.on:disabled{opacity:1}
+.tabs{display:flex;gap:6px;margin-top:14px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.tab{white-space:nowrap;flex:none}
+.tab.on{background:#fff;color:#000;border-color:#fff}
+.hero{position:relative;overflow:hidden}
+.hero .nm{position:absolute;left:0;right:0;bottom:0;padding:9px 1px 2px;font-size:10px;line-height:1.1;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.88));pointer-events:none;word-break:break-word}
+#links details{margin:0 0 10px;border:1px solid #33405f;border-radius:8px;padding:8px 10px}
+#links summary{cursor:pointer;font-weight:700}
+.home{max-width:760px;margin:6vh auto}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;margin-bottom:14px}
+.setup-team{border:2px solid var(--c);border-radius:10px;padding:10px;--c:var(--blue)}
+.setup-team.r{--c:var(--red)}
+.setup-team h3{margin:0 0 8px;color:var(--c);font-size:16px}
+.setup-team small{opacity:.65;font-size:12px}
+.setup input{text-transform:none;width:100%;text-align:left;box-sizing:border-box;margin:3px 0;font-size:16px}
+.setup input.tn{font-weight:700}
+#cd{text-transform:uppercase}
+#chat-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;padding:12px 18px;border-radius:26px;background:#1b3a7a;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.55)}
+#chat-badge{margin-left:8px;background:var(--red);color:#fff;border-radius:10px;padding:1px 7px;font-size:12px}
+#chat{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:380px;max-width:calc(100vw - 20px);height:min(70vh,480px);display:flex;flex-direction:column;background:var(--panel);border:1px solid #4a5a85;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.65);overflow:hidden}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#141b30;font-size:14px}
+#chat-log{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
+.msg{padding:6px 8px;border-radius:6px;background:#141b30;border-left:3px solid #888;font-size:14px;word-break:break-word;white-space:pre-wrap}
+.msg.b{border-color:var(--blue)}.msg.r{border-color:var(--red)}.msg.admin{border-color:#ffd166}.msg.host{border-color:#7ddc7d}
+.msg.me{background:#1a2a4a}
+.msg .who{display:block;font-size:12px;opacity:.75;margin-bottom:2px;white-space:normal}
+.chat-form{display:flex;gap:6px;padding:8px;border-top:1px solid #33405f}
+.chat-form input{flex:1;min-width:0;background:#0a0e1a;color:var(--tx);border:1px solid #33405f;border-radius:6px;padding:9px;font-size:16px}
+@media (max-width:700px){
+ .teams{grid-template-columns:1fr}
+ .setup{grid-template-columns:1fr}
+ #panel{padding:8px}
+ button{min-height:40px;padding:8px 12px}
+ .row{padding:4px 3px}
+ .row input,.row select,.team-head input{font-size:16px;padding:8px 6px}
+ .row .l{width:42px}
+ .th{width:38px;height:48px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+ .lk{flex-wrap:wrap}.lk b{width:100%}.lk input{font-size:14px;padding:8px}
+ .turn,.clock{font-size:14px}
+ .home{margin:3vh auto;padding:12px}
+ #chat{right:0;left:0;bottom:0;width:auto;max-width:none;height:75vh;border-radius:12px 12px 0 0}
+}
 </style></head>
 <body>
-<div id="home" class="home" hidden><h1>Draft Lobby</h1><a id="server-link" class="server-link" href="/">Адрес сервера</a><br><button id="mk">Создать лобби</button><div style="margin:14px 0;opacity:.6">или смотреть по коду</div><input id="cd" maxlength="5" placeholder="КОД"><button id="go">Смотреть</button><div id="err"></div></div>
+<div id="home" class="home" hidden><h1>Draft Lobby</h1><a id="server-link" class="server-link" href="/">Адрес сервера</a>
+<div class="setup">
+ <div class="setup-team"><h3>Команда 1 · синие</h3><input class="tn" id="tn-b" maxlength="32" placeholder="Название команды"><div id="pl-b"></div><small>Состав на матч: ровно 4 игрока</small></div>
+ <div class="setup-team r"><h3>Команда 2 · красные</h3><input class="tn" id="tn-r" maxlength="32" placeholder="Название команды"><div id="pl-r"></div><small>Состав на матч: ровно 4 игрока</small></div>
+</div>
+<button id="mk">Создать лобби</button><div style="margin:14px 0;opacity:.6">или смотреть по коду</div><input id="cd" maxlength="5" placeholder="КОД"><button id="go">Смотреть</button><div id="err"></div></div>
 <div id="scene" hidden><div id="stage"><div class="abs bar"></div><div class="abs title"></div><div id="stage-clock" class="stage-clock"></div><div class="abs main"></div><div class="abs pbox" style="left:60px"></div><div class="abs pbox r" style="right:60px"></div><div class="team-label"></div><div class="team-label r"></div><div id="previous-draft" class="previous-draft"><h2>ПРОШЛЫЙ ДРАФТ</h2><div id="previous-blue" class="previous-team"></div><div id="previous-red" class="previous-team"></div><div id="previous-hint" class="previous-hint"></div></div><div id="slots"></div></div></div>
 <div id="panel" hidden>
- <div class="top"><b id="lc"></b><span class="turn" id="turn"></span><span class="clock" id="clock"></span><span id="clock-note" class="timer-note"></span><button id="start-draft">▶ Начать драфт</button><span id="adm" class="top" style="margin:0"><button id="undo">↩ Отмена</button><button id="reset-timer">⏱ +1 мин</button><button id="reset">Сбросить</button></span></div>
+ <div class="statusbar"><b id="lc"></b><span class="turn" id="turn"></span><span class="clock" id="clock"></span></div>
+ <div class="top"><span id="clock-note" class="timer-note"></span><button id="start-draft">▶ Начать драфт</button><span id="adm" class="top" style="margin:0"><button id="undo">↩ Отмена</button><button id="reset-timer">⏱ +1 мин</button><button id="reset">Сбросить</button></span></div>
  <div id="pv"></div><div id="links"></div>
  <div class="teams"><div class="team" id="tb"></div><div class="team r" id="tr"></div></div>
+ <div class="tabs" id="tabs"></div>
  <div class="grid" id="grid"></div>
+ <button id="chat-fab" hidden>💬 Чат<span id="chat-badge" hidden></span></button>
+ <div id="chat" hidden><div class="chat-head"><b>Чат: админ, ведущий, капитаны</b><button id="chat-close">✕</button></div><div id="chat-log"></div><div class="chat-form"><input id="chat-in" maxlength="300" placeholder="Сообщение…" enterkeyhint="send" autocomplete="off"><button id="chat-send">➤</button></div></div>
 </div>
 <script>
 const NAMES=["Дариус", "Пакито", "Госсен", "Фрейя", "Броуди", "Гвиневра", "Лукас", "Аврора", "Карина", "Валир", "Чу", "Ванван", "Нана", "Линг", "Лейла", "Вэйл", "Зилонг", "Фанни", "Ангела", "Москов", "Дигги", "Харли", "Пополь и Купа", "Чонг", "Ло Йи", "Вексана", "Руби", "Минотавр", "Кагура", "Джонсон", "Люнокс", "Лилия", "Эймон", "Калеа", "Циклоп", "Мия", "Алукард", "Франко", "Ланселот", "Алиса", "Одетта"];
 const H=NAMES.map((n,i)=>[n,'h/'+String(i).padStart(2,'0')+'.jpg']);
+const CAT_DEF={
+ early:['Джонсон','Алиса','Руби','Ло Йи','Минотавр','Кагура','Линг','Зилонг','Ангела','Мия','Карина','Фрейя'],
+ mid:['Фанни','Ланселот','Одетта','Харли','Ло Йи','Руби','Кагура','Люнокс','Лилия','Ванван','Лейла','Лукас','Москов','Карина','Дариус','Пакито','Госсен','Фрейя'],
+ late:['Вексана','Вэйл','Алукард','Франко','Ланселот','Одетта','Алиса','Дигги','Пополь и Купа','Чонг','Люнокс','Эймон','Калеа','Циклоп','Чу','Нана','Гвиневра','Аврора','Валир','Госсен','Броуди']};
+const CATS=Object.fromEntries(Object.entries(CAT_DEF).map(([k,v])=>[k,new Set(v.map(n=>NAMES.indexOf(n)).filter(i=>i>=0))]));
+const TABS=[['all','Все'],['early','Ранняя игра'],['mid','Средняя игра'],['late','Поздняя игра']];
 const ORDER=['bb1','rb1','bb2','rb2','bp1','rp1','rp2','bp2','rb3','bb3','rb4','bb4','rp3','bp3','bp4','rp4'];
 const POS={bb1:70,bb2:192,bb3:314,bb4:436,bp1:70,bp2:222,bp3:374,bp4:526,rp1:1250,rp2:1402,rp3:1554,rp4:1706,rb1:1706,rb2:1584,rb3:1462,rb4:1340};
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search),code=(q.get('l')||'').toUpperCase(),key=q.get('k')||'';
 const img=i=>i==null?'none':'url('+H[i][1]+')';
-let ws,S=null,role='view',tok=null,mode=null,els={},rows={},hs=[],teamInputs={},historyTarget=null;
+let ws,S=null,role='view',tok=null,mode=null,els={},rows={},hs=[],teamInputs={},fpBtns={},historyTarget=null,filter='all',chat=[],unread=0,chatOpen=false;
 const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
 const show=id=>['home','scene','panel'].forEach(x=>$(x).hidden=x!==id);
 function conn(){
@@ -109,14 +176,31 @@ function conn(){
   if(m.t=='created')location.href='?l='+m.code+'&k='+m.tok.admin;
   else if(m.t=='error'){show('home');$('err').textContent=m.m}
   else if(m.t=='state'){role=m.role||role;if(m.tok)tok=m.tok;S=m.S;ui()}
+  else if(m.t=='chat_hist'){chat=m.a||[];renderChat(false)}
+  else if(m.t=='chat'){chat.push(m.m);if(chat.length>200)chat.shift();if(m.m.r!==role&&!chatOpen)unread++;renderChat();updFab()}
   else if(m.t=='host'){const i=$('host-link');if(i)i.value=location.origin+'/?l='+code+'&k='+m.k}};
  ws.onclose=()=>setTimeout(conn,1500);
 }
 function ui(){
- const m=(role=='view'||q.has('scene'))?'scene':'panel';
+ const m=((role=='view'&&innerWidth>=900)||q.has('scene'))?'scene':'panel';
  if(mode!=m){mode=m;m=='scene'?buildScene():buildPanel()}
  m=='scene'?renderScene():renderPanel();
 }
+const who=r=>r==='admin'?'Админ':r==='host'?'Ведущий':'Капитан '+(S?.team?.[r]||(r==='b'?'Синие':'Красные'));
+function renderChat(){
+ const log=$('chat-log');if(!log)return;
+ log.replaceChildren(...chat.map(m=>{
+  const d=document.createElement('div');d.className='msg '+m.r+(m.r===role?' me':'');
+  const w=document.createElement('span');w.className='who';const t=new Date(m.ts);
+  w.textContent=who(m.r)+' · '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+  const x=document.createElement('span');x.textContent=m.x;d.append(w,x);return d}));
+ log.scrollTop=log.scrollHeight;
+}
+function updFab(){
+ const f=$('chat-fab'),b=$('chat-badge');if(!f)return;
+ f.hidden=role==='view'||chatOpen;b.hidden=!unread;b.textContent=unread;
+}
+function sendChat(){const i=$('chat-in'),v=i.value.trim();if(v){send({t:'chat',text:v});i.value=''}}
 function mkStage(){
  els={};$('slots').replaceChildren();
  ORDER.forEach(k=>{
@@ -134,8 +218,10 @@ function buildScene(){
 function renderScene(){
  ORDER.forEach(k=>{const[d,p]=els[k];d.firstChild.style.backgroundImage=img(S.s[k]);d.classList.toggle('f',S.s[k]!=null);d.classList.toggle('act',S.a===k);p.textContent=S.n[k]||''});
  const labels=document.querySelectorAll('.team-label');
- [[labels[0],S.team?.b||'Синие'],[labels[1],S.team?.r||'Красные']].forEach(([label,name])=>{
-  label.textContent=name;
+ [[labels[0],'b'],[labels[1],'r']].forEach(([label,side])=>{
+  const sp=document.createElement('span');sp.textContent=S.team?.[side]||(side==='b'?'Синие':'Красные');
+  label.replaceChildren(sp);
+  if((S.fp||'b')===side){const f=document.createElement('i');f.className='fp';f.textContent='FP';label.append(f)}
   let size=32;label.style.fontSize=size+'px';
   while(size>20&&label.scrollWidth>label.clientWidth){size--;label.style.fontSize=size+'px'}
  });
@@ -174,52 +260,92 @@ function updateClock(){
  if(note)note.textContent=expired?'Время вышло — ход остаётся активным':'';
  if(stageClock){stageClock.textContent=value+(expired?' · ВРЕМЯ ВЫШЛО':'');stageClock.style.color=expired?'#ff6b6b':remaining<=10&&active?'#ffd166':'var(--tx)'}
 }
+function nickControl(t,k){
+ const roster=S.roster?.[t]||[];let i;
+ if(roster.length){
+  i=document.createElement('select');
+  const o0=document.createElement('option');o0.value='';o0.textContent='— игрок —';i.append(o0);
+  roster.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;i.append(o)});
+  i.onchange=()=>send({t:'nick',k,v:i.value});
+ }else{
+  i=document.createElement('input');i.placeholder='ник';i.maxLength=24;i.spellcheck=false;
+  i.oninput=()=>send({t:'nick',k,v:i.value});
+ }
+ i.className='nk';i.onclick=e=>e.stopPropagation();return i;
+}
 function buildPanel(){
  show('panel');$('lc').textContent='Лобби '+code;
  $('pv').append($('stage'));mkStage();
  const fp=()=>{$('stage').style.transform='scale('+$('pv').clientWidth/1920+')'};addEventListener('resize',fp);fp();
  [['b','tb'],['r','tr']].forEach(([t,id])=>{
   const head=document.createElement('div');head.className='team-head';
-  const label=document.createElement('b');label.textContent=t==='b'?'Синяя команда':'Красная команда';
+  const label=document.createElement('b');label.textContent=t==='b'?'Синие':'Красные';
   const input=document.createElement('input');input.maxLength=32;input.placeholder='Название команды';input.setAttribute('aria-label','Название команды');
   input.onchange=()=>send({t:'team',k:t,v:input.value});
-  head.append(label,input);$(id).append(head);teamInputs[t]=input;
+  const fb=document.createElement('button');fb.className='fpbtn';fb.textContent='FP';fb.title='First Pick — эта команда ходит первой';
+  fb.onclick=()=>send({t:'fp',v:t});fpBtns[t]=fb;
+  head.append(label,input,fb);$(id).append(head);teamInputs[t]=input;
   ['b1','b2','b3','b4','p1','p2','p3','p4'].forEach(x=>{
-  const k=t+x,r=document.createElement('div');r.className='row';
-  r.innerHTML='<span class="l">'+(x[0]=='b'?'БАН ':'ПИК ')+x[1]+'</span><div class="th"></div><input placeholder="ник" maxlength="24" spellcheck="false"><button title="Очистить">×</button>';
-  r.onclick=()=>['admin','host'].includes(role)&&send({t:'active',k});
-  const i=r.querySelector('input');i.onclick=e=>e.stopPropagation();i.oninput=()=>send({t:'nick',k,v:i.value});
-  r.querySelector('button').onclick=e=>{e.stopPropagation();send({t:'clear',k})};
-  $(id).append(r);rows[k]=r;
+   const k=t+x,r=document.createElement('div');r.className='row';
+   r.innerHTML='<span class="l">'+(x[0]=='b'?'БАН ':'ПИК ')+x[1]+'</span><div class="th"></div><button title="Очистить">×</button>';
+   r.onclick=()=>['admin','host'].includes(role)&&send({t:'active',k});
+   const btn=r.querySelector('button');r.insertBefore(nickControl(t,k),btn);
+   btn.onclick=e=>{e.stopPropagation();send({t:'clear',k})};
+   $(id).append(r);rows[k]=r;
   });
  });
- hs=H.map((h,i)=>{const d=document.createElement('div');d.className='hero';d.style.backgroundImage=img(i);d.title=h[0];d.onclick=()=>{if(historyTarget&&role==='admin'){send({t:'prev_pick',k:historyTarget.side,i:historyTarget.index,hero:i});historyTarget=null;renderPanel()}else send({t:'pick',hero:i});};$('grid').append(d);return d});
+ TABS.forEach(([id,name])=>{
+  const b=document.createElement('button');b.className='tab';b.dataset.id=id;
+  b.textContent=name+' · '+(id==='all'?H.length:CATS[id].size);
+  b.onclick=()=>{filter=id;renderPanel()};$('tabs').append(b);
+ });
+ hs=H.map((h,i)=>{const d=document.createElement('div');d.className='hero';d.style.backgroundImage=img(i);d.title=h[0];
+  const nm=document.createElement('span');nm.className='nm';nm.textContent=h[0];d.append(nm);
+  d.onclick=()=>{if(historyTarget&&role==='admin'){send({t:'prev_pick',k:historyTarget.side,i:historyTarget.index,hero:i});historyTarget=null;renderPanel()}else send({t:'pick',hero:i})};
+  $('grid').append(d);return d});
  $('start-draft').onclick=()=>send({t:'begin'});$('undo').onclick=()=>send({t:'undo'});$('reset-timer').onclick=()=>send({t:'add_time'});$('reset').onclick=()=>confirm('Сбросить драфт?')&&send({t:'reset'});
+ $('chat-fab').onclick=()=>{chatOpen=true;unread=0;$('chat').hidden=false;updFab();renderChat()};
+ $('chat-close').onclick=()=>{chatOpen=false;$('chat').hidden=true;updFab()};
+ $('chat-send').onclick=sendChat;$('chat-in').onkeydown=e=>{if(e.key==='Enter')sendChat()};
 }
 function renderPanel(){
  renderScene();
- const adm=role=='admin',conductor=adm||role=='host',used=Object.values(S.s),can=S.a&&(conductor||role==S.a[0]),historyEditing=adm&&Boolean(historyTarget);
+ const adm=role=='admin',conductor=adm||role=='host',viewer=role=='view',used=Object.values(S.s),can=S.a&&(conductor||role==S.a[0]),historyEditing=adm&&Boolean(historyTarget);
  $('adm').hidden=!conductor;
  $('turn').className='turn'+(can?' me':'');
  const teamName=S.a?(S.team?.[S.a[0]]||(S.a[0]=='b'?'Синие':'Красные')):'';
- $('turn').textContent=!S.a?'Драфт завершён':!S.started?'Ожидаем старт · '+teamName+' — первый ход':teamName+' · '+(S.a[1]=='b'?'БАН':'ПИК')+(can?' — ваш ход':'');
- for(const k in rows){const r=rows[k],i=r.querySelector('input');
+ $('turn').textContent=!S.a?'Драфт завершён':!S.started?'Ожидаем старт · '+teamName+' — первый ход (FP)':teamName+' · '+(S.a[1]=='b'?'БАН':'ПИК')+(can?' — ваш ход':'');
+ for(const k in rows){const r=rows[k],i=r.querySelector('.nk'),v=S.n[k]||'';
   r.classList.toggle('act',S.a===k);r.querySelector('.th').style.backgroundImage=img(S.s[k]);
   i.disabled=!(adm||k[0]==role);r.querySelector('button').hidden=!conductor;
-  if(document.activeElement!==i)i.value=S.n[k]||''}
- for(const t of ['b','r']){teamInputs[t].disabled=!adm;if(document.activeElement!==teamInputs[t])teamInputs[t].value=S.team?.[t]||(t==='b'?'Синие':'Красные')}
+  if(i.tagName==='SELECT'&&v&&![...i.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=o.textContent=v;i.append(o)}
+  if(document.activeElement!==i)i.value=v}
+ for(const t of ['b','r']){
+  teamInputs[t].disabled=!adm;if(document.activeElement!==teamInputs[t])teamInputs[t].value=S.team?.[t]||(t==='b'?'Синие':'Красные');
+  const fb=fpBtns[t],allowed=!viewer&&(conductor||role===t);
+  fb.classList.toggle('on',(S.fp||'b')===t);fb.hidden=viewer&&(S.fp||'b')!==t;fb.disabled=!allowed||Boolean(S.started);
+ }
+ $('tabs').hidden=$('grid').hidden=viewer;
+ document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.id===filter));
  $('grid').classList.toggle('history-mode',historyEditing);
- hs.forEach((d,i)=>{d.classList.toggle('used',used.includes(i));d.classList.toggle('locked',!historyEditing&&(!S.started||!can))});
+ hs.forEach((d,i)=>{d.classList.toggle('used',used.includes(i));d.classList.toggle('locked',!historyEditing&&(!S.started||!can));d.hidden=!(filter==='all'||CATS[filter].has(i))});
  $('start-draft').hidden=Boolean(S.started)||!(conductor||role===S.a?.[0]);
  $('reset-timer').hidden=!conductor||!S.started;
+ updFab();
  if(adm&&tok&&!$('links').firstChild){
   const o=location.origin+'/?l='+code;
-  $('links').innerHTML=[['Капитан синих',o+'&k='+tok.b],['Капитан красных',o+'&k='+tok.r],['Ведущий',o+'&k='+tok.host],['Зрители / OBS',o],['Админ (секрет!)',o+'&k='+tok.admin]].map(([a,u])=>'<div class="lk"><b>'+a+'</b><input readonly value="'+u+'"'+(a==='Ведущий'?' id="host-link"':'')+' onclick="this.select()"></div>').join('')+'<button id="rehost">Назначить другого ведущего</button><div class="hint">Отправьте ссылку капитана игроку — он сможет выбирать героев, когда ходит его команда. Ссылку «Ведущий» отправьте человеку, который управляет всем драфтом. При смене ведущего прежняя ссылка отключится.</div>';
+  $('links').innerHTML='<details open><summary>Ссылки лобби</summary>'+[['Капитан синих',o+'&k='+tok.b],['Капитан красных',o+'&k='+tok.r],['Ведущий',o+'&k='+tok.host],['Зрители / OBS',o],['Админ (секрет!)',o+'&k='+tok.admin]].map(([a,u])=>'<div class="lk"><b>'+a+'</b><input readonly value="'+u+'"'+(a==='Ведущий'?' id="host-link"':'')+' onclick="this.select()"></div>').join('')+'<button id="rehost">Назначить другого ведущего</button><div class="hint">Отправьте ссылку капитана игроку — он сможет выбирать героев, когда ходит его команда. Ссылку «Ведущий» отправьте человеку, который управляет всем драфтом. При смене ведущего прежняя ссылка отключится.</div></details>';
   $('rehost').onclick=()=>confirm('Создать новую ссылку ведущего? Текущий ведущий потеряет управление.')&&send({t:'rehost'});
  }
  $('rehost')?.toggleAttribute('hidden',!adm);
 }
-if(!code){show('home');$('server-link').href=location.origin;$('server-link').textContent=location.origin;$('mk').onclick=()=>{if(!ws||ws.readyState!==1)$('err').textContent='Нет связи с сервером. Откройте сайт по адресу сервера (например http://localhost:3000), а не файлом.';else send({t:'create'})};$('go').onclick=()=>{const c=$('cd').value.trim();if(c)location.href='?l='+c}}
+if(!code){
+ show('home');$('server-link').href=location.origin;$('server-link').textContent=location.origin;
+ for(const t of ['b','r'])for(let i=0;i<4;i++){const p=document.createElement('input');p.maxLength=24;p.placeholder='Игрок '+(i+1);p.dataset.t=t;$('pl-'+t).append(p)}
+ const roster=t=>[...$('pl-'+t).querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean);
+ $('mk').onclick=()=>{if(roster('b').length!==4||roster('r').length!==4){$('err').textContent='В каждой команде должно быть ровно 4 игрока.';return}$('err').textContent='';if(!ws||ws.readyState!==1)$('err').textContent='Нет связи с сервером. Откройте сайт по адресу сервера (например http://localhost:3000), а не файлом.';else send({t:'create',team:{b:$('tn-b').value,r:$('tn-r').value},roster:{b:roster('b'),r:roster('r')}})};
+ $('go').onclick=()=>{const c=$('cd').value.trim();if(c)location.href='?l='+c};
+}
 conn();
 setInterval(updateClock,1000);
 </script></body></html>
