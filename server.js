@@ -6,7 +6,10 @@ const N=41;
 const TURN_MS=60*1000;
 // b = команда 1, r = команда 2; b/p = бан/пик
 const ORDER=['bb1','rb1','bb2','rb2','bp1','rp1','rp2','bp2','rb3','bb3','rb4','bb4','rp3','bp3','bp4','rp4'];
-const init=()=>({s:{},n:{},team:{b:'Синие',r:'Красные'},prev:{b:[null,null,null,null],r:[null,null,null,null]},a:ORDER[0],h:[],started:false,clock:{endsAt:0,expired:false}});
+const clean=(v,n)=>String(v==null?'':v).trim().slice(0,n);
+// fp = команда, которая ходит первой (b или r). Порядок ходов зеркалится, если первой ходит r.
+const seq=S=>S.fp==='r'?ORDER.map(k=>(k[0]==='b'?'r':'b')+k.slice(1)):ORDER;
+const init=(team,roster)=>{const S={s:{},n:{},team:team||{b:'Синие',r:'Красные'},roster:roster||{b:[],r:[]},fp:'b',prev:{b:[null,null,null,null],r:[null,null,null,null]},a:ORDER[0],h:[],started:false,clock:{endsAt:0,expired:false}};return S};
 const resetClock=S=>{S.clock={endsAt:S.started&&S.a?Date.now()+TURN_MS:0,expired:false}};
 
 const srv=http.createServer((q,r)=>{
@@ -21,7 +24,7 @@ const lobbies=new Map();
 const rnd=n=>[...crypto.randomBytes(n)].map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
 const send=(w,o)=>{if(w.readyState===1)w.send(JSON.stringify(o))};
 const bcast=L=>{L.t=Date.now();for(const w of L.c)send(w,{t:'state',S:L.S,role:w.role})};
-const nextFree=(S,from)=>{const i=ORDER.indexOf(from);return ORDER.slice(i+1).concat(ORDER).find(k=>S.s[k]==null)||null};
+const nextFree=(S,from)=>{const q=seq(S),i=q.indexOf(from);return q.slice(i+1).concat(q).find(k=>S.s[k]==null)||null};
 
 wss.on('connection',ws=>{
   ws.alive=true;ws.on('pong',()=>ws.alive=true);
@@ -30,7 +33,10 @@ wss.on('connection',ws=>{
     if(m.t==='create'){
       let code;do{code=rnd(5)}while(lobbies.has(code));
       const tok={admin:rnd(12),host:rnd(12),b:rnd(12),r:rnd(12)};
-      lobbies.set(code,{tok,S:init(),c:new Set(),t:Date.now()});
+      const team={b:clean(m.team&&m.team.b,32)||'Синие',r:clean(m.team&&m.team.r,32)||'Красные'};
+      const roster={b:[],r:[]};
+      for(const side of ['b','r']){const a=m.roster&&m.roster[side];if(Array.isArray(a))roster[side]=a.map(x=>clean(x,24)).filter(Boolean).slice(0,4)}
+      lobbies.set(code,{tok,S:init(team,roster),c:new Set(),t:Date.now(),chat:[]});
       return send(ws,{t:'created',code,tok});
     }
     if(m.t==='join'){
@@ -38,7 +44,9 @@ wss.on('connection',ws=>{
       if(!L)return send(ws,{t:'error',m:'Лобби не найдено'});
       ws.L=L;L.c.add(ws);
       ws.role=m.k===L.tok.admin?'admin':m.k===L.tok.host?'host':m.k===L.tok.b?'b':m.k===L.tok.r?'r':'view';
-      return send(ws,{t:'state',S:L.S,role:ws.role,tok:ws.role==='admin'?L.tok:undefined});
+      send(ws,{t:'state',S:L.S,role:ws.role,tok:ws.role==='admin'?L.tok:undefined});
+      if(ws.role!=='view')send(ws,{t:'chat_hist',a:L.chat});
+      return;
     }
     const L=ws.L;if(!L)return;
     const S=L.S,role=ws.role,admin=role==='admin',host=role==='host',conductor=admin||host;
@@ -53,7 +61,14 @@ wss.on('connection',ws=>{
     }else if(m.t==='active'&&conductor&&ORDER.includes(m.k)){S.a=m.k;resetClock(S)}
     else if(m.t==='clear'&&conductor&&ORDER.includes(m.k)){delete S.s[m.k];S.h=S.h.filter(z=>z!==m.k);S.a=m.k;resetClock(S)}
     else if(m.t==='undo'&&conductor){const k=S.h.pop();if(k){delete S.s[k];S.a=k;resetClock(S)}}
-    else if(m.t==='reset'&&conductor){const n=S.n,team=S.team,prev=S.prev;L.S=init();L.S.n=n;L.S.team=team;L.S.prev=prev}
+    else if(m.t==='reset'&&conductor){const{n,team,prev,roster,fp}=S;L.S=init(team,roster);L.S.n=n;L.S.prev=prev;L.S.fp=fp;L.S.a=seq(L.S)[0]}
+    else if(m.t==='fp'&&!S.started&&(m.v==='b'||m.v==='r')&&(conductor||role===m.v)){S.fp=m.v;S.a=seq(S)[0]}
+    else if(m.t==='chat'&&role!=='view'){
+      const text=clean(m.text,300);if(!text)return;
+      const msg={r:role,x:text,ts:Date.now()};L.chat.push(msg);if(L.chat.length>200)L.chat.shift();
+      for(const w of L.c)if(w.role!=='view')send(w,{t:'chat',m:msg});
+      return;
+    }
     else if(m.t==='add_time'&&conductor&&S.started&&S.a){
       S.clock={endsAt:Math.max(Date.now(),S.clock.endsAt)+TURN_MS,expired:false};
     }
