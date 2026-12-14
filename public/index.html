@@ -141,8 +141,8 @@ button:hover{background:#243050}
 <body>
 <div id="home" class="home" hidden><h1>Draft Lobby</h1><a id="server-link" class="server-link" href="/">Адрес сервера</a>
 <div class="setup">
- <div class="setup-team"><h3>Команда 1 · синие</h3><input class="tn" id="tn-b" maxlength="32" placeholder="Название команды"><div id="pl-b"></div><small>Состав на матч (Нельзя изменить находясь в лобби)</small></div>
- <div class="setup-team r"><h3>Команда 2 · красные</h3><input class="tn" id="tn-r" maxlength="32" placeholder="Название команды"><div id="pl-r"></div><small>Состав на матч (Нельзя изменить находясь в лобби)</small></div>
+ <div class="setup-team"><h3>Команда 1 · синие</h3><input class="tn" id="tn-b" maxlength="32" placeholder="Название команды"><div id="pl-b"></div><small>Состав на матч: ровно 4 игрока</small></div>
+ <div class="setup-team r"><h3>Команда 2 · красные</h3><input class="tn" id="tn-r" maxlength="32" placeholder="Название команды"><div id="pl-r"></div><small>Состав на матч: ровно 4 игрока</small></div>
 </div>
 <button id="mk">Создать лобби</button><div style="margin:14px 0;opacity:.6">или смотреть по коду</div><input id="cd" maxlength="5" placeholder="КОД"><button id="go">Смотреть</button><div id="err"></div></div>
 <div id="scene" hidden><div id="stage"><div class="abs bar"></div><div class="abs title"></div><div id="stage-clock" class="stage-clock"></div><div class="abs main"></div><div class="abs pbox" style="left:60px"></div><div class="abs pbox r" style="right:60px"></div><div class="team-label"></div><div class="team-label r"></div><div id="previous-draft" class="previous-draft"><h2>ПРОШЛЫЙ ДРАФТ</h2><div id="previous-blue" class="previous-team"></div><div id="previous-red" class="previous-team"></div><div id="previous-hint" class="previous-hint"></div></div><div id="slots"></div></div></div>
@@ -187,7 +187,8 @@ function conn(){
  ws.onclose=()=>setTimeout(conn,1500);
 }
 function ui(){
- const m=((role=='view'&&innerWidth>=900)||q.has('scene'))?'scene':'panel';
+ const phone=innerWidth<900&&matchMedia('(pointer:coarse)').matches;
+ const m=(q.has('scene')||(role=='view'&&!phone))?'scene':'panel';
  if(mode!=m){mode=m;m=='scene'?buildScene():buildPanel()}
  m=='scene'?renderScene():renderPanel();
 }
@@ -342,7 +343,7 @@ function renderPanel(){
  updFab();
  if(adm&&tok&&!$('links').firstChild){
   const o=location.origin+'/?l='+code;
-  $('links').innerHTML='<details open><summary>Ссылки лобби</summary>'+[['Капитан синих',o+'&k='+tok.b],['Капитан красных',o+'&k='+tok.r],['Ведущий',o+'&k='+tok.host],['Зрители / OBS',o],['Админ (секрет!)',o+'&k='+tok.admin]].map(([a,u])=>'<div class="lk"><b>'+a+'</b><input readonly value="'+u+'"'+(a==='Ведущий'?' id="host-link"':'')+' onclick="this.select()"></div>').join('')+'<button id="rehost">Назначить другого ведущего</button><div class="hint">Отправьте ссылку капитана игроку — он сможет выбирать героев, когда ходит его команда. Ссылку «Ведущий» отправьте человеку, который управляет всем драфтом. При смене ведущего прежняя ссылка отключится.</div></details>';
+  $('links').innerHTML='<details open><summary>Ссылки лобби</summary>'+[['Капитан синих',o+'&k='+tok.b],['Капитан красных',o+'&k='+tok.r],['Ведущий',o+'&k='+tok.host],['Зрители / OBS (только сцена)',o+'&scene'],['Админ (секрет!)',o+'&k='+tok.admin]].map(([a,u])=>'<div class="lk"><b>'+a+'</b><input readonly value="'+u+'"'+(a==='Ведущий'?' id="host-link"':'')+' onclick="this.select()"></div>').join('')+'<button id="rehost">Назначить другого ведущего</button><div class="hint">Отправьте ссылку капитана игроку — он сможет выбирать героев, когда ходит его команда. Ссылку «Ведущий» отправьте человеку, который управляет всем драфтом. При смене ведущего прежняя ссылка отключится.</div></details>';
   $('rehost').onclick=()=>confirm('Создать новую ссылку ведущего? Текущий ведущий потеряет управление.')&&send({t:'rehost'});
  }
  $('rehost')?.toggleAttribute('hidden',!adm);
