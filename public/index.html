@@ -8,6 +8,7 @@
 :root[data-theme="dark"]{--bg:#03050c;--panel:#0a0e1a}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,Segoe UI,Arial,sans-serif;min-height:100%}
 html.sc,html.sc body{height:100%;overflow:hidden}
+html.sc{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 #stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;
 background:linear-gradient(135deg,rgba(30,144,255,.38),transparent 30%),linear-gradient(225deg,rgba(255,45,85,.38),transparent 30%),linear-gradient(45deg,rgba(30,144,255,.3),transparent 28%),linear-gradient(315deg,rgba(255,45,85,.3),transparent 28%),var(--bg)}
 .abs{position:absolute}
@@ -25,7 +26,7 @@ background:linear-gradient(135deg,rgba(30,144,255,.38),transparent 30%),linear-g
 .ban.f .in{filter:grayscale(.85) brightness(.7)}
 .ban.f .in::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--red) calc(50% - 2px),var(--red) calc(50% + 2px),transparent calc(50% + 2px))}
 .slot.act{animation:p 1s ease-in-out infinite alternate}
-@keyframes p{from{filter:drop-shadow(0 0 6px var(--c))}to{filter:drop-shadow(0 0 28px var(--c)) brightness(1.5)}}
+@keyframes p{from{background:var(--c)}to{background:#fff}}
 .nick{position:absolute;top:690px;height:40px;line-height:36px;box-sizing:border-box;border:2px solid var(--blue);background:var(--panel);color:#fff;text-align:center;font-size:20px;overflow:hidden;white-space:nowrap;box-shadow:0 0 8px var(--blue)}
 .nick.r{border-color:var(--red);box-shadow:0 0 8px var(--red)}
 .nick.ban-nick{top:414px;height:32px;line-height:28px;font-size:15px;text-overflow:ellipsis;padding:0 2px}
@@ -218,7 +219,7 @@ function mkStage(){
 }
 function buildScene(){
  document.documentElement.classList.add('sc');$('scene').append($('stage'));show('scene');mkStage();
- const fit=()=>{$('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'};
+ const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080),st=$('stage').style;st.transformOrigin='0 0';st.left=Math.round((innerWidth-1920*k)/2)+'px';st.top=Math.round((innerHeight-1080*k)/2)+'px';st.transform=Math.abs(k-1)<.002?'none':'scale('+k+')'};
  addEventListener('resize',fit);fit();
 }
 function renderScene(){
